@@ -1,0 +1,287 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Universal Linear Upper Bound f(k) ≤ 13k and Explicit Small-k Thresholds for the Bermond–Thomassen Conjecture"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib establishing the universal linear upper bound
+    f(k) ≤ 13 * k for every integer k ≥ 1, explicit small-k upper bounds f(4) ≤ 16 and f(5) ≤ 22,
+    and exact base values f(1) = 1, f(2) = 3, and f(3) = 5 for the Bermond–Thomassen extremal
+    function f(k) — the minimum out-degree threshold guaranteeing k pairwise vertex-disjoint
+    directed cycles in every nonempty finite simple loopless digraph. The Challenge.lean interface
+    states 14 compared theorems over 8 elementary definitions: (1) equivalence between the canonical
+    Fin n threshold predicate ValidOutDegreeThreshold k d and quantification over arbitrary nonempty
+    finite vertex types V : Type (validOutDegreeThreshold_iff_univ); (2) exact base values f(1) = 1,
+    f(2) = 3 (Thomassen, 1983), and f(3) = 5 (Lichiardopol–Pór–Sereni, 2009; Bai–Manoussakis, 2018);
+    (3) explicit small-k bounds f(4) ≤ 16 and f(5) ≤ 22; and (4) the universal linear upper bound
+    ValidOutDegreeThreshold k (13 * k) and f(k) ≤ 13 * k for all k ≥ 1, well-definedness of f(k) as
+    an attained threshold (validOutDegreeThreshold_bermondThomassenNumber_all), and the two-sided
+    sandwich 2 * k - 1 ≤ f(k) ≤ 13 * k (bermondThomassenNumber_bounds). This tightens Bucić's
+    all-k linear upper bound f(k) ≤ 18 * k (Discrete Math. 341(8), 2018) across every k ≥ 1,
+    including the finite regime k < 10^12 outside the asymptotic threshold of Bang-Jensen, Wang, and
+    Wang (arXiv:2610.11517, 2026). Scope boundary: the Bermond–Thomassen conjecture f(k) = 2 * k - 1
+    remains open for all k ≥ 4, and the asymptotic bound f(k) ≤ 2k + o(k) for k ≥ 10^12 is outside
+    the scope of this formalization. All 14 theorems in Solution.lean match Challenge.lean in
+    Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three
+    standard Lean axioms (propext, Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - "05C20"
+    - "05C35"
+    - "05C38"
+    - "05C70"
+sources:
+  - title: "An improved bound for disjoint directed cycles"
+    type: paper
+    id: "doi:10.1016/j.disc.2018.04.027"
+    location: "Discrete Mathematics 341(8) (2018), 2231-2236; arXiv:1701.06364"
+    authors:
+      - Matija Bucić
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Establishes the universal linear bound f(k) ≤ 18k for all k ≥ 1 (with f(k) ≤ 15k + 30 for
+      k < 2^13 and f(k) ≤ 12k for k ≤ 10), and remarks in Section 4 that the method given there is
+      unlikely to lower the constant much below 16 without new ideas. This formalization adapts
+      minimum-order counterexample bounds and vertex-splitting bounds to establish f(4) ≤ 16,
+      f(5) ≤ 22, and f(k) ≤ 13k for every k ≥ 1.
+  - title: "An asymptotic bound for the Bermond--Thomassen Conjecture"
+    type: paper
+    id: "arXiv:2610.11517"
+    location: "arXiv:2610.11517 (2026)"
+    authors:
+      - Jørgen Bang-Jensen
+      - Guanghui Wang
+      - Yun Wang
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Proves the asymptotic bound f(k) ≤ ⌈2k + 64 k^(3/4) √(log(4k))⌉ for k ≥ 10^12, establishing
+      the fractional cycle-packing lower bound ν*(D) ≥ δ+(D)/2 (Theorem 5.2), bounded-incidence
+      cycle distributions (Lemma 5.3), and potential-function cycle deletion (Lemma 5.4). This
+      formalization adapts those ingredients (internal modules FractionalCyclePacking.lean and
+      ProbabilisticSplittingAndDeletion.lean) to close the all-k ≥ 2^19 regime at slope 13, yielding
+      the unconditional universal bound f(k) ≤ 13k for all k ≥ 1. The asymptotic bound 2k + o(k)
+      for k ≥ 10^12 is not formalized here.
+  - title: "Disjoint cycles in digraphs"
+    type: paper
+    id: "doi:10.1007/bf02579195"
+    location: "Combinatorica 3(3-4) (1983), 393-396"
+    authors:
+      - Carsten Thomassen
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      Proves that f(k) is finite for every k ≥ 1 and establishes the exact value f(2) = 3,
+      formalized in validOutDegreeThreshold_two_three and bermondThomassenNumber_two.
+  - title: "A Step toward the Bermond–Thomassen Conjecture about Disjoint Cycles in Digraphs"
+    type: paper
+    id: "doi:10.1137/080715792"
+    location: "SIAM Journal on Discrete Mathematics 23(2) (2009), 979-992"
+    authors:
+      - Nicolas Lichiardopol
+      - Attila Pór
+      - Jean-Sébastien Sereni
+    relationship: formalizes
+    author_endorsement: not-contacted
+    note: >-
+      Establishes the exact value f(3) = 5 (formalized in validOutDegreeThreshold_three_five and
+      bermondThomassenNumber_three) together with the two-defect strengthening of f(2) = 3
+      (Theorem 3, formalized internally as hasDisjointCycles_two_of_two_defects).
+  - title: "On the number of vertex-disjoint cycles in digraphs"
+    type: paper
+    id: "arXiv:1805.02999"
+    location: "arXiv:1805.02999 (2018)"
+    authors:
+      - Yandong Bai
+      - Yannis Manoussakis
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Gives a shorter proof of f(3) = 5 adapted in BermondThomassenDisjointCycles/ThreeDisjointCycles.lean.
+  - title: "Cycles in digraphs– a survey"
+    type: paper
+    id: "doi:10.1002/jgt.3190050102"
+    location: "Journal of Graph Theory 5(1) (1981), 1-43"
+    authors:
+      - J. C. Bermond
+      - C. Thomassen
+    relationship: background
+    note: >-
+      Formulates the Bermond–Thomassen conjecture f(k) = 2k - 1 for every integer k ≥ 1.
+  - title: "Disjoint Directed Cycles"
+    type: paper
+    id: "doi:10.1006/jctb.1996.0062"
+    location: "Journal of Combinatorial Theory, Series B 68(2) (1996), 167-178"
+    authors:
+      - Noga Alon
+    relationship: background
+    note: >-
+      Establishes the first linear upper bound f(k) ≤ 64k for the Bermond–Thomassen extremal function.
+  - title: "A relaxation of the Bermond-Thomassen conjecture"
+    type: paper
+    id: "arXiv:2608.12948"
+    location: "arXiv:2608.12948 (2026)"
+    authors:
+      - Stéphane Bessy
+      - Matthijs Muis
+      - Jean-Sébastien Sereni
+      - Raphael Steiner
+      - Sebastian Wiederrecht
+    relationship: background
+    note: >-
+      Proves a relaxation allowing one reversed arc per cycle and records that the Bermond–Thomassen
+      conjecture f(k) = 2k - 1 remains open for all k ≥ 4.
+related_formalizations:
+  - id: "PALOMAR-2026-10-29-000007"
+    relationship: other
+    note: >-
+      Registered Palomar entry ("The Corrádi–Hajnal theorem on vertex-disjoint cycles", Juan Pablo
+      Traverso Gianini) formalizing the minimum-degree threshold for k vertex-disjoint cycles in
+      undirected graphs; the Bermond–Thomassen problem is the directed minimum out-degree analogue.
+  - id: "PALOMAR-2026-10-20-000003"
+    relationship: other
+    note: >-
+      Registered Palomar entry ("The Erdős–Pósa theorem for cycles", Juan Pablo Traverso Gianini)
+      formalizing the packing-versus-hitting duality for vertex-disjoint cycles in undirected graphs.
+  - id: "PALOMAR-2026-12-09-000043"
+    relationship: other
+    note: >-
+      Registered Palomar entry ("Packing directed 4-cycles in Eulerian bipartite tournaments and
+      regular tournaments", wispiANt) formalizing directed cycle packing in structured tournaments.
+  - id: "PALOMAR-2026-12-08-000012"
+    relationship: other
+    note: >-
+      Registered Palomar entry ("A counterexample to the k = 4 case of Yuster's directed cycle
+      conjecture", wispiANt) studying directed cycle packing versus feedback sets.
+  - id: "PALOMAR-2026-12-08-000061"
+    relationship: other
+    note: >-
+      Registered Palomar entry ("Weighted directed-triangle covering: the 7/4 bound", wispiANt)
+      studying fractional directed-cycle covering and packing bounds in loopless digraphs.
+  - id: "PALOMAR-2026-10-15-000020"
+    relationship: other
+    note: >-
+      Registered Palomar entry ("Menger's theorem, Hamiltonian cycles, long cycles and pancyclicity",
+      Juan Pablo Traverso Gianini). Our repository carries a self-contained internal directed Menger
+      lemma (exists_disjoint_cleanPaths_of_connectivity in ThreeDisjointCycles.lean) solely as a
+      supporting ingredient and omits it from Challenge.lean.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all 14 compared theorems in Challenge.lean
+    using only the three standard Lean axioms (propext, Classical.choice, Quot.sound), zero
+    native_decide, and zero sorries outside Challenge.lean. Out of scope: the Bermond–Thomassen
+    conjecture f(k) = 2 * k - 1 for k ≥ 4 (open), the asymptotic bound f(k) ≤ 2k + o(k) for
+    k ≥ 10^12 (arXiv:2610.11517), and the one-arc-reversal relaxation (arXiv:2608.12948).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
+        stages: (1) mathematical development and the complete Lean 4 formalization of the digraph
+        library, minimum-order counterexample bounds, exact f(2) = 3 and f(3) = 5 proofs,
+        fractional cycle-packing lower bound, fixed-point splitting certificates, potential
+        cycle-deletion induction, and universal f(k) ≤ 13 * k bound in the source workspace
+        (completed 2026-12-14; per-commit model identifiers were not logged in git metadata); and
+        (2) an Antigravity agent session on 2026-12-14 carrying out the standalone Lean 4.35.0
+        module migration and Palomar Comparator packaging, separating the minimal proof-free
+        Challenge.lean and ChallengeDefs.lean interface, verifying all literature identifiers and
+        live Palomar Registry entries, and running the deterministic hygiene audit and remote
+        Lean/Comparator verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proofs, checking that all 14 theorem declarations in Solution.lean match the types in
+    Challenge.lean using only the permitted standard axioms. Literature comparisons, citation
+    mappings, and live registry queries are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Five modeling, convention, and scope details deserve explicit disclosure:
+    (1) Digraph convention: Digraph V models finite simple loopless directed graphs (no self-loops
+    and at most one arc from u to v, while opposite arcs u → v and v → u are allowed and form
+    directed cycles of length 2). This matches the standard Bermond–Thomassen setting (where the
+    extremal lower-bound witness is the complete symmetric digraph K_{2k-1}^↔ of out-degree 2k - 2).
+    (2) Canonical vertex type and universe level: ValidOutDegreeThreshold k d quantifies over
+    nonempty Fin n (0 < n) so that bermondThomassenNumber k := sInf { d : ℕ | ValidOutDegreeThreshold k d }
+    has no universe parameters. validOutDegreeThreshold_iff_univ certifies equivalence with
+    quantification over all nonempty finite vertex types V : Type (universe 0).
+    (3) Non-vacuity of Nat.sInf: in Lean, Nat.sInf ∅ = 0. validOutDegreeThreshold_bermondThomassenNumber_all
+    explicitly certifies ValidOutDegreeThreshold k (bermondThomassenNumber k) for every k ≥ 1,
+    guaranteeing that the threshold set is nonempty and f(k) is an attained valid threshold. At
+    k = 0, ValidOutDegreeThreshold 0 0 holds vacuously via the empty cycle list.
+    (4) Internal supporting lemmas omitted from Challenge.lean: supporting theorems carried in the
+    library modules — including the two-defect 2-cycle theorem (hasDisjointCycles_two_of_two_defects),
+    directed k-path Menger connectivity (exists_disjoint_cleanPaths_of_connectivity), the fractional
+    cycle-packing bound (two_mul_sum_ge_of_fractionalFVS), and bounded-incidence cycle distributions
+    (exists_cycle_distribution_le_two_div) — are omitted from Challenge.lean to keep the comparator
+    interface minimal and focused on Bermond–Thomassen thresholds.
+    (5) Scope boundaries: the Bermond–Thomassen conjecture f(k) = 2 * k - 1 remains open for all
+    k ≥ 4; the asymptotic bound f(k) ≤ ⌈2k + 64 k^(3/4) √(log(4k))⌉ for k ≥ 10^12
+    (arXiv:2610.11517) and the one-arc-reversal relaxation (arXiv:2608.12948) are outside scope.
+review:
+  status: unreviewed
+  reviewers:
+    - "Mechanical Lean 4.35.0 kernel build, axiom check, zero-_private Challenge check, and Palomar Comparator verification (--paranoid and renamed-module) on the formal proofs"
+    - "Live Crossref DOI, DataCite arXiv, arXiv HTML primary text, and Palomar Registry lookups, plus deterministic repository audit (not kernel-verified)"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Mechanical verification checks only the
+    Lean proofs of the 14 compared declarations against Challenge.lean; literature comparisons,
+    citation mappings, and prior-art checks are not kernel-verified and are subject to coverage
+    limits outside the searched venues.
+alignment:
+  namespace: BermondThomassenDisjointCycles
+  statements:
+    - source: "Interface equivalence: ValidOutDegreeThreshold k d on nonempty Fin n is equivalent to quantification over all nonempty finite vertex types V : Type"
+      formal: "validOutDegreeThreshold_iff_univ"
+      status: complete
+    - source: "Exact base case: f(1) = 1"
+      formal: "bermondThomassenNumber_one"
+      status: complete
+    - source: "Thomassen (1983): every nonempty finite simple loopless digraph with minimum out-degree at least 3 contains 2 vertex-disjoint directed cycles"
+      formal: "validOutDegreeThreshold_two_three"
+      status: complete
+    - source: "Exact value f(2) = 3 (Thomassen, 1983)"
+      formal: "bermondThomassenNumber_two"
+      status: complete
+    - source: "Lichiardopol–Pór–Sereni (2009) / Bai–Manoussakis (2018): every nonempty finite simple loopless digraph with minimum out-degree at least 5 contains 3 vertex-disjoint directed cycles"
+      formal: "validOutDegreeThreshold_three_five"
+      status: complete
+    - source: "Exact value f(3) = 5 (Lichiardopol–Pór–Sereni, 2009)"
+      formal: "bermondThomassenNumber_three"
+      status: complete
+    - source: "Explicit small-k threshold: every nonempty finite simple loopless digraph with minimum out-degree at least 16 contains 4 vertex-disjoint directed cycles"
+      formal: "validOutDegreeThreshold_four_sixteen"
+      status: complete
+    - source: "Explicit small-k bound: f(4) ≤ 16"
+      formal: "bermondThomassenNumber_four_le_sixteen"
+      status: complete
+    - source: "Explicit small-k threshold: every nonempty finite simple loopless digraph with minimum out-degree at least 22 contains 5 vertex-disjoint directed cycles"
+      formal: "validOutDegreeThreshold_five_twentytwo"
+      status: complete
+    - source: "Explicit small-k bound: f(5) ≤ 22"
+      formal: "bermondThomassenNumber_five_le_twentytwo"
+      status: complete
+    - source: "Universal linear threshold: for every k ≥ 1, every nonempty finite simple loopless digraph with minimum out-degree at least 13 * k contains k vertex-disjoint directed cycles"
+      formal: "validOutDegreeThreshold_thirteen_mul"
+      status: complete
+    - source: "Universal linear upper bound: f(k) ≤ 13 * k for every integer k ≥ 1"
+      formal: "bermondThomassenNumber_le_thirteen_mul"
+      status: complete
+    - source: "Well-definedness and attainment: ValidOutDegreeThreshold k (f(k)) holds for every k ≥ 1"
+      formal: "validOutDegreeThreshold_bermondThomassenNumber_all"
+      status: complete
+    - source: "Unconditional two-sided sandwich: 2 * k - 1 ≤ f(k) ≤ 13 * k for every integer k ≥ 1"
+      formal: "bermondThomassenNumber_bounds"
+      status: complete

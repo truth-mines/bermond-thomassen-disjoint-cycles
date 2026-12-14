@@ -1,0 +1,70 @@
+{
+  "title": "Universal Linear Upper Bound f(k) <= 13k and Explicit Small-k Thresholds for the Bermond-Thomassen Conjecture (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib establishing the universal linear upper bound f(k) <= 13k for every integer k >= 1, explicit small-k upper bounds f(4) <= 16 and f(5) <= 22, and exact base values f(1) = 1, f(2) = 3, and f(3) = 5 for the Bermond-Thomassen extremal function f(k) governing k pairwise vertex-disjoint directed cycles in finite simple loopless digraphs. The Challenge.lean interface states 14 theorems: equivalence between canonical Fin n and arbitrary finite vertex-type formulations; exact base thresholds f(1) = 1, f(2) = 3 (Thomassen 1983), and f(3) = 5 (Lichiardopol-Por-Sereni 2009); explicit upper bounds f(4) <= 16 and f(5) <= 22; the universal linear upper bound f(k) <= 13k for all k >= 1 (tightening Bucic's 2018 all-k bound f(k) <= 18k); attainment of f(k) as a valid threshold for all k >= 1; and the unconditional two-sided sandwich 2k - 1 <= f(k) <= 13k. Verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Bermond-Thomassen conjecture",
+    "directed cycles",
+    "vertex-disjoint cycles",
+    "digraphs",
+    "extremal graph theory",
+    "fractional cycle packing",
+    "combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1002/jgt.3190050102",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/bf02579195",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1006/jctb.1996.0062",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1137/080715792",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.disc.2018.04.027",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1701.06364",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1805.02999",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2608.12948",
+      "relation": "cites",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2610.11517",
+      "relation": "cites",
+      "scheme": "arxiv"
+    }
+  ]
+}
